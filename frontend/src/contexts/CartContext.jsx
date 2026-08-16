@@ -77,7 +77,8 @@ export const CartContextProvider = (props) => {
 
     const addItem = async (foodItem) => {
         if (!authUser) {
-            navigate.to('/login');
+            navigate('/login');
+            return;
         }
         for (let i = 0; i < items.length; i++) {
             if (items[i].foodItem._id === foodItem._id) {
